@@ -26,7 +26,7 @@ Otherwise please just share this link among your colleagues: http://cgogen.com
 
 ```
 The MIT License (MIT)
-Copyright © 2016 Maxim Kupriianov <max@kc.vc>
+Copyright © 2015-2016 Maxim Kupriianov <max@kc.vc>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the “Software”), to deal
