@@ -38,7 +38,7 @@ Then you want to create an example in Go, that will use the generated package, h
 
 The most important thing here is that while creating the decoder package there was no C code touching at all. I was reading the original documentation and was working with the library as if it has been written in pure Go. Almost the same thing with the Vulkan Graphics API: there are almost 4000 lines of code transcribed from C to Go in [demos](https://github.com/vulkan-go/demos) and they simply work. _The same API, the same docs, you learn the logic and rationale between them all and don't bother about weird C magic somebody used back to stone age of software engineering._
 
-## Improve performance
+## Performance improving
 
 And the latest but not the least reason in this list: falling back to C may dramatically increase the performance. Since 1.5 there are significant penalties for calling CGo too frequent, however the amount of calls needed to get the job done vary from domain to domain. Some C libraries maxed out the amount of tricks used to increase performance like custom allocators, zero-copy buffers, very efficient data types and so on. All this goes under the hood, making the library look like an iceberg: you just use the tip. And no GC pressure at all.
 This is particularly practical for embedded key-value stores or databases like [LMDB](https://github.com/zenhotels/lmdb-go) which is about 3x-10x faster than BoltDB.
