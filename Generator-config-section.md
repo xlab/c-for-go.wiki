@@ -1,4 +1,4 @@
-There goes the documentation for the `GENERATOR` section of config manifest.
+A documentation page for the `GENERATOR` section of config manifest.
 
 An example configuration piece:
 ```yaml
