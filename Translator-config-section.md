@@ -34,11 +34,20 @@ TRANSLATOR:
 
 ### ConstRules
 
-Specifies the rules of constant value unfolding. There are two const scopes: `enum` and `defines`, so they are used to match the origin of value, has it been defined in `#define` or is declared as enumeration. **N.B.** For an example of using cgogen just to generate constant definitions check the `-nocgo` executable flag and the [spirv](https://github.com/vulkan-go/spirv) Go package.
+Specifies the rules of constant value unfolding. There are two const scopes: `enum` and `defines`, so they are used to match the origin of value, whether it has been defined in `#define` or has been declared as enumeration.
 
-And then there are three unfold rules: `eval`, `cgo` and `expand`.
+N.B. As an example of using cgogen just to generate constant definitions check the `-nocgo` executable flag and the [spirv](https://github.com/vulkan-go/spirv) Go package.
+
+There are three unfold rules: `eval`, `cgo` and `expand`. By default `eval` is being used by translator.
 
 Example:
+```yaml
+  ConstRules: 
+    defines: expand
+    enums: cgo
+```
+
+Consider this C snippet:
 
 ```c
 #define VK_LOD_CLAMP_NONE                 1000.0f
@@ -56,9 +65,9 @@ typedef enum VkResult {
 #define paInt16          ((PaSampleFormat) 0x00000008) /**< @see PaSampleFormat */
 ```
 
-#### Eval constants
+#### `eval` constants
 
-Eval method simply substitutes the values of constants as evaluated by cznic/cc. If the value cannot be evaluated, then its value being expanded (see Expand constants below). The latter might introduce compilation errors, so either skip these constants or use CGo constant aliases (see below).
+Eval unfold method simply substitutes the values of constants as evaluated by cznic/cc. If the value cannot be evaluated, then its value being expanded (see [expand constants](https://github.com/xlab/cgogen/wiki/Translator-config-section#expand-constants) below). The latter might introduce compilation errors, so either skip these constants or use [cgo constant aliases](https://github.com/xlab/cgogen/wiki/Translator-config-section#cgo-alias) (see below).
 
 ```go
 const (
@@ -90,9 +99,9 @@ const (
 
 All constants except `PaFloat32` and `PaInt16` were set to their values, and hopefully for us a type casting expression has a typed constant value in Go (in C they are no more than text substitutions). Note that `RemainingMipLevels` and `WholeSize` has no sense in this context now.
 
-#### Expand constants
+#### `expand` constants
 
-Expanding is a method when an ad-hoc state-machine implemented in a few hours can be useful for transferring constant expressions from C to Go with minimal modifications. Remember `PaFloat32` from the last section? Here we are pursuing this idea because we like that behaviour.
+Expanding is an unfold method when an ad-hoc state-machine implemented in a few hours can be useful for transferring constant expressions from C to Go with minimal modifications. Remember `PaFloat32` from the last section? Here we are pursuing this idea because we like that behaviour.
 
 ```
 const (
@@ -123,7 +132,7 @@ const (
 
 This implementation has a very naive backend so could not always deliver, but when it does, results are looking smooth. Note that `RemainingMipLevels` and `WholeSize` have an obvious reason being here and `LodClampNone` is expected to be a floating point value.
 
-#### `cgo` unfold
+#### `cgo` alias
 
 The most simple unfold that writes an alias to the original const, this implies that you'll need to keep CGo and headers in place to compile that code, even there is nothing except the constants (the spirv case). If the target is a define then it will be evaluated or expanded (whenever the evaluation fails).
 
