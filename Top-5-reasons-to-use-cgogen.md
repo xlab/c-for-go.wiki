@@ -1,4 +1,4 @@
-<img alt="oh god why" src="http://dl.xlab.is/memes/god-why.jpg" width="400px" />
+<img alt="oh god why" src="https://cgogen.com/static/godwhy.jpeg" width="200px" />
 
 This article describes the rationale why anybody would use bindings instead of writing a pure-Go package doing the same thing.
 
