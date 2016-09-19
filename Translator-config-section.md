@@ -146,7 +146,14 @@ const (
 
 ### Rules
 
-//TODO
+Rules are the translator's main engine, this part makes all the difference between cgogen and SWIG. In general, this section defines a set of rules for each target scope, the scopes correspond to processing stages when rules are being taken into account, the names of entities being processed are matched agains regular expressions and the specified actions are being executed for that entity. Now let's talk more specific.
+
+There are several rule scope groups: (`global`, `post-global`), (`const`, `type`, `function`), (`public`, `private`).
+
+* `global` sets actions and accept/reject rules that take precedence before specific type scopes;
+* `post-global` sets rules that are considered at last;
+* `public` and `private` sets rules that being applied depending on the visibility of entity, e.g. function args are considered private since they cannot be referenced;
+* `const`, `type` and `function` target the specific groups of entities.
 
 ### PtrTips
 
@@ -239,6 +246,24 @@ The real world example:
       - {target: ^callVkCreateSharedSwapchainsKHR$, tips: [0,size,arr,ref,ref]}
       # this covers all other cases
       - {target: ^callVk, tips: [sref,sref,sref,sref,sref,sref,sref,sref]}
+```
+
+### TypeTips
+
+Specifies the translation tips that can help to distinguish between `UODawgSpecial32` and `float32` plain type that might be the same in terms of memory and only a developer may know that. Especially useful in cases when there are deeply nested typedefs, to the base plain type is not so easy to exact automatically.
+
+Similar to [PtrTips](#ptrtips) and the [tip spec](#tip-specification) is the same, the only allowed tips are `named` and `plain` respectively. By default all types are considered as named.
+
+Example:
+```yaml
+  TypeTips:
+    function:
+      - {target: ^glBindAttribLocation$, tips: [0,0,plain]}
+      - {target: ^glGetAttribLocation$, tips: [0,plain]}
+      - {target: ^glGetUniformLocation$, tips: [0,plain]}
+      - {target: ^glGetProgramInfoLog$, tips: [0,0,0,plain]}
+      - {target: ^glShaderSource$, tips: [0,0,plain,0]}
+      - {target: ^glGetString$, self: plain}
 ```
 
 ### MemTips
