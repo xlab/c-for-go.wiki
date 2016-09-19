@@ -50,7 +50,7 @@ Override the target CPU architecture. Defaults to `x86_64` but supported bases a
 * `arm`
 * `aarch64`
 
-Moreover, cgogen supports Arch aliases, [check predefined.go](https://github.com/xlab/cgogen/blob/291d167cff5752d6cc5b4c369c326cd5ac61367a/parser/predefined.go#L81-L104) for the full map. The arch you choose will mostly affect the memory model the cznic/cc sanity checker will use and will affect the set of system defines.
+Moreover, cgogen supports the arch aliases, [check predefined.go](https://github.com/xlab/cgogen/blob/291d167cff5752d6cc5b4c369c326cd5ac61367a/parser/predefined.go#L81-L104) for the full map. The arch you choose will mostly affect the memory model the cznic/cc sanity checker will use and will affect the set of system defines.
 
 Example: `Arch: arm` would result into having two extra defines and the different memory model (pointer of size 4 bytes instead of 8 bytes).
 
