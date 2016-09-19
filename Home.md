@@ -14,7 +14,7 @@ Read more on how you can benefit from using this tool: [Top-5 reasons to use cgo
 
 Whereas I like to use C libraries instead of repeating the experience people had for 10 or 20 years on the topic, the resulting portability of cgogen is very important to anyone. So having its codebase done in 100% Go is a pleasure. Also like has been stated in previous section, the project meant to be simple, it's just a fortune that it can handle many generic C libraries now. Keeping this in mind, it seems definitely better to keep all the requirements native (and naive), for instance, I wrote my own [pkg-config](https://github.com/xlab/pkgconfig) because of that. And thanks to CC, now we can focus on bindings rather than compiling gigabytes of LLVM toolchain that will heat your room for 2 hours on i5.
 
-Read more about design decisions in this project: [design decisions]().
+Read more about design decisions in this project: [Design decisions](https://github.com/xlab/cgogen/wiki/Design-decisions).
 
 ## For enterprises
 
