@@ -96,5 +96,5 @@ In this example
 
 #### ..and CCDefs
 
-There is a special flag of the cgogen executable `-ccdefs` that enables stealing of built-in defines from a hosted C-compiler, note that `CC` env variable must be set. So the built-in predefines will be replaced by that new set. Some of them may rely on built-in capabilities (that are simply absent) so be ready to turn off that macros. Study `parser.go` for more details on that flow.
+There is a special flag of the cgogen executable `-ccdefs` that enables stealing of built-in defines from a hosted C-compiler, note that `CC` env variable must be set. So the built-in predefines will be replaced by that new set. Some of them may rely on built-in capabilities (that are simply absent) so be ready to disable these macros. Study `parser.go` for more details on the flow.
 
