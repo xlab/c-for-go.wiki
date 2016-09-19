@@ -1,7 +1,7 @@
 There goes the documentation for the `GENERATOR` section of config manifest.
 
 An example configuration piece:
-```
+```yaml
 GENERATOR: 
   PackageName: vorbis
   PackageDescription: "Package vorbis provides Go bindings for OggVorbis implementation by the Xiph.Org Foundation"
