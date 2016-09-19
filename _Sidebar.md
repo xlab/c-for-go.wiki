@@ -6,6 +6,8 @@
 
 [Top-5 reasons to use cgogen](https://github.com/xlab/cgogen/wiki/Top-5-reasons-to-use-cgogen)
 
+[Creating a project](https://github.com/xlab/cgogen/wiki/Creating-a-project)
+
 ### Configuration manifest
 
 1. [Generator config section](https://github.com/xlab/cgogen/wiki/Generator-config-section)
