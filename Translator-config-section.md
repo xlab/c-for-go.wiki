@@ -155,6 +155,51 @@ There are several rule scope groups: (`global`, `post-global`), (`const`, `type`
 * `public` and `private` sets rules that being applied depending on the visibility of entity, e.g. function args are considered private since they cannot be referenced;
 * `const`, `type` and `function` target the specific groups of entities.
 
+There a several kinds of rules.
+
+#### Accept/Reject
+
+#### Actions
+
+#### Documentation
+
+#### Built-in presets
+
+#### The real world example
+
+```yml
+  Rules: 
+    global:
+      - {action: accept, from: ^A}
+      - {action: ignore, from: ^ABS}
+      - {action: accept, from: ^android_Log}
+      - {action: replace, from: ^android_Log, to: Log}
+      - {action: replace, from: "(?i)^Android"}
+      # Markov algorithm replace-fu for geting rid of ANames and AAliases.
+      - {action: replace, from: "^AA", to: xA}
+      - {action: replace, from: ^A}
+      - {action: replace, from: ^xA, to: A}
+    function:
+      - {action: accept, from: ^__android_log_write}
+      - {action: replace, from: ^__android}
+      - {action: ignore, from: JNI_OnLoad}
+      - {action: ignore, from: JNI_OnUnload}
+      - {action: ignore, from: ANativeActivity_onCreate}
+      - {action: ignore, from: ASensorManager_getSensorList}
+    type:
+      - {action: accept, from: ^J}
+      - {action: accept, from: jobject$}
+      - {action: replace, from: "_t$"}
+    const:
+      - {action: ignore, from: TTS_H$}
+      - {transform: lower}
+    private:
+      - {transform: unexport}
+    post-global: 
+      - {transform: export}
+      - {load: snakecase}
+```
+
 ### PtrTips
 
 Specifies the translation tips for pointer types. There are three possible tips: `ref`, `sref` and `arr`. If your type in C looks like `int *`, then using `ref` tip against it will leave `*int32` in Go, using `arr` will yield `[]int32` and will use special conversion options (unpack/pack) to pass that through in both directions. The `sref` option is a special one for multiple pointer cases in C, when you are expected to provide a pointer to a pointer, etc.
