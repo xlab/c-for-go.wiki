@@ -150,7 +150,7 @@ const (
 
 ### PtrTips
 
-Specifies the tips for pointer types. There are three possible tips: `ref`, `sref` and `arr`. If your type in C looks like `int *`, then using `ref` tip against it will leave `*int32` in Go, using `arr` will yield `[]int32` and will use special conversion options (unpack/pack) to pass that through in both directions. The `sref` option is a special one for multiple pointer cases in C, when you are expected to provide a pointer to a pointer, etc.
+Specifies the translation tips for pointer types. There are three possible tips: `ref`, `sref` and `arr`. If your type in C looks like `int *`, then using `ref` tip against it will leave `*int32` in Go, using `arr` will yield `[]int32` and will use special conversion options (unpack/pack) to pass that through in both directions. The `sref` option is a special one for multiple pointer cases in C, when you are expected to provide a pointer to a pointer, etc.
 
 Example 1:
 
@@ -243,7 +243,7 @@ The real world example:
 
 ### MemTips
 
-Specifies almost the same as [PtrTips](#ptrtips), the [tip spec](#tip-specification) is the same, but the difference is that it does not targets any scope, it's just a list that turns off any struct introspection of C types, thus avoiding unsafe conversions and disables binding generation. Possible tips: `raw`.
+Specifies the translation tips regarding the handling of struct memory and fields. Similar to [PtrTips](#ptrtips) and the [tip spec](#tip-specification) is the same, but the difference is that it does not target any scope, it's just a list that turns off any struct introspection of C types, thus avoiding unsafe conversions and disables bindings generation for a type or a field. Possible tips: `raw`.
 
 Example:
 
@@ -253,7 +253,7 @@ Example:
     - {target: ANativeWindow, self: raw}
 ```
 
-Now these two types are just aliases and can be handled in opaque mode as "raw" values.
+So now these two types are just aliases to CGo types and can be handled in "opaque" mode as "raw" values.
 ```go
 // ANativeWindow as declared in android/native_window.h:36
 type ANativeWindow C.ANativeWindow
@@ -266,6 +266,6 @@ Later, a custom method:
 ```go
 func (w *ANativeWindow) X() {
 	win := (*C.ANativeWindow)(w)
-	// work with C.ANativeWindow pointer directly
+	// work with C.ANativeWindow pointer directly, pass it around
 }
 ```
