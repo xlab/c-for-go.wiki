@@ -44,13 +44,11 @@ Another example, the order is significant.
 
 Override the target CPU architecture. Defaults to `x86_64` but supported bases are:
 
-```golang
-	Arch32    TargetArch = "i386"
-	Arch48    TargetArch = "x86_48"
-	Arch64    TargetArch = "x86_64"
-	ArchArm32 TargetArch = "arm"
-	ArchArm64 TargetArch = "aarch64"
-```
+* `i386`
+* `x86_48`
+* `x86_64`
+* `arm`
+* `aarch64`
 
 Moreover, cgogen supports Arch aliases, [check predefined.go](https://github.com/xlab/cgogen/blob/291d167cff5752d6cc5b4c369c326cd5ac61367a/parser/predefined.go#L81-L104) for the full map. The arch you choose will mostly affect the memory model the cznic/cc sanity checker will use and will affect the set of system defines.
 
@@ -67,9 +65,9 @@ const sizeOfEnvValue = unsafe.Sizeof([1]C.MDB_env{})
 const sizeOfPtr = unsafe.Sizeof(&struct{}{})
 
 {
-const m = 0x7fffffff
-ptr1 := (*(*[m / sizeOfPtr]*C.char)(unsafe.Pointer(ptr0)))[i0]
-// a valid static conversion that does not overflow! Sick.
+	const m = 0x7fffffff
+	ptr1 := (*(*[m / sizeOfPtr]*C.char)(unsafe.Pointer(ptr0)))[i0]
+	// a valid static conversion that does not overflow! Sick.
 }
 ```
 
@@ -97,4 +95,3 @@ In this example
 #### ..and CCDefs
 
 There is a special flag of the cgogen executable `-ccdefs` that enables stealing of built-in defines from a hosted C-compiler, note that `CC` env variable must be set. So the built-in predefines will be replaced by that new set. Some of them may rely on built-in capabilities (that are simply absent) so be ready to disable these macros. Study `parser.go` for more details on the flow.
-
