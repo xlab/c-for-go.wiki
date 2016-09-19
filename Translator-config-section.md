@@ -67,7 +67,7 @@ typedef enum VkResult {
 
 #### `eval` constants
 
-Eval unfold method simply substitutes the values of constants as evaluated by cznic/cc. If the value cannot be evaluated, then its value being expanded (see [expand constants](https://github.com/xlab/cgogen/wiki/Translator-config-section#expand-constants) below). The latter might introduce compilation errors, so either skip these constants or use [cgo constant aliases](https://github.com/xlab/cgogen/wiki/Translator-config-section#cgo-alias) (see below).
+Eval unfold method simply substitutes the values of constants as evaluated by cznic/cc. If the value cannot be evaluated, then its value being expanded (see [expand constants](#expand-constants) below). The latter might introduce compilation errors, so either skip these constants or use [cgo constant aliases](#cgo-alias) (see below).
 
 ```go
 const (
@@ -78,7 +78,6 @@ const (
 	// WholeSize as defined in vulkan/vulkan.h:98
 	WholeSize = 18446744073709551615
 )
-
 
 // Result enumeration from https://www.khronos.org/registry/vulkan/specs/1.0/man/html/VkResult.html
 const (
@@ -103,7 +102,7 @@ All constants except `PaFloat32` and `PaInt16` were set to their values, and hop
 
 Expanding is an unfold method when an ad-hoc state-machine implemented in a few hours can be useful for transferring constant expressions from C to Go with minimal modifications. Remember `PaFloat32` from the last section? Here we are pursuing this idea because we like that behaviour.
 
-```
+```go
 const (
 	// LodClampNone as defined in vulkan/vulkan.h:95
 	LodClampNone = 1000.0
@@ -143,9 +142,130 @@ const (
 	NotReady                  Result = C.VK_NOT_READY
 	Timeout                   Result = C.VK_TIMEOUT
 )
-
-// plus evaluated defines
 ```
 
+### Rules
+
+//TODO
+
 ### PtrTips
+
+Specifies the tips for pointer types. There are three possible tips: `ref`, `sref` and `arr`. If your type in C looks like `int *`, then using `ref` tip against it will leave `*int32` in Go, using `arr` will yield `[]int32` and will use special conversion options (unpack/pack) to pass that through in both directions. The `sref` option is a special one for multiple pointer cases in C, when you are expected to provide a pointer to a pointer, etc.
+
+Example 1:
+
+| C        | Hint | Go         |
+|----------|:----:|------------|
+| `Object**` |  ref | `[]*Object`  |
+| `Object**` |  arr | `[][]Object` |
+| `Object**` | sref | `**Object`   |
+
+Example 2:
+
+| C        | Hint | Go         |
+|----------|:----:|------------|
+| `Object***` |  ref | `[][]*Object`  |
+| `Object***` |  arr | `[][][]Object` |
+| `Object***` | sref | `***Object`   |
+
+Supported scopes: `function`, `struct`, `any`. The tip can be targeted for function args, for function return value, for struct fields, for any name matching pattern.
+
+
+#### Tip specification
+
+```go
+type TipSpec struct {
+	Target  string
+	Tips    Tips
+	Self    Tip
+	Default Tip
+}
+```
+
+Where target is any supported regular expression. Self tip targets the function return value. Default tip for missing cases, however I advise to fill all tips, default ones mark as `0` or `size`. The latter does nothing because it's not a valid tip, but it helps to maintain these tips and avoiding human errors.
+
+The real world example:
+
+```yml
+  PtrTips:
+    struct:
+      - {target: VkGraphicsPipelineCreateInfo, tips: [0,0,0,0,arr,ref,ref,ref,ref,ref,ref,ref,ref,ref]}
+      - {target: VkInstanceCreateInfo, tips: [0,0,0,ref]}
+    function:
+      - {target: ^callVkEnumeratePhysicalDevices$, tips: [0,ref,arr]}
+      - {target: ^callVkGetPhysicalDeviceQueueFamilyProperties$, tips: [0,ref,arr]}
+      - {target: ^callVkEnumerateInstanceExtensionProperties$, tips: [0,ref,arr]}
+      - {target: ^callVkEnumerateDeviceExtensionProperties$, tips: [0,0,ref,arr]}
+      - {target: ^callVkEnumerateInstanceLayerProperties$, tips: [ref,arr]}
+      - {target: ^callVkEnumerateDeviceLayerProperties$, tips: [0,ref,arr]}
+      - {target: ^callVkQueueSubmit$, tips: [0,size,arr]}
+      - {target: ^callVkFlushMappedMemoryRanges$, tips: [0,size,arr]}
+      - {target: ^callVkInvalidateMappedMemoryRanges$, tips: [0,size,arr]}
+      - {target: ^callVkGetImageSparseMemoryRequirements$, tips: [0,0,size,arr]}
+      - {target: ^callVkGetPhysicalDeviceSparseImageFormatProperties$, tips: [0,0,0,0,0,0,size,arr]}
+      - {target: ^callVkQueueBindSparse$, tips: [0,size,arr]}
+      - {target: ^callVkResetFences$, tips: [0,size,arr]}
+      - {target: ^callVkWaitForFences$, tips: [0,size,arr]}
+      - {target: ^callVkMergePipelineCaches$, tips: [0,0,size,arr]}
+      - {target: ^callVkCreateGraphicsPipelines$, tips: [0,0,size,arr,ref,arr]}
+      - {target: ^callVkCreateComputePipelines$, tips: [0,0,size,arr,ref,arr]}
+      - {target: ^callVkUpdateDescriptorSets$, tips: [0,size,arr,size,arr]}
+      - {target: ^callVkAllocateCommandBuffers$, tips: [0,ref,arr]}
+      - {target: ^callVkFreeCommandBuffers$, tips: [0,0,size,arr]}
+      - {target: ^callVkMapMemory, tips: [0,0,0,0,0,ref]}
+      - {target: ^callVkCmdSetViewport$, tips: [0,0,size,arr]}
+      - {target: ^callVkCmdSetScissor$, tips: [0,0,size,arr]}
+      - {target: ^callVkCmdBindDescriptorSets$, tips: [0,0,0,0,size,arr,size,arr]}
+      - {target: ^callVkCmdBindVertexBuffers$, tips: [0,0,size2,arr,arr]}
+      - {target: ^callVkCmdCopyBuffer$, tips: [0,0,0,size,arr]}
+      - {target: ^callVkCmdCopyImage$, tips: [0,0,0,0,0,size,arr]}
+      - {target: ^callVkCmdBlitImage$, tips: [0,0,0,0,0,size,arr]}
+      - {target: ^callVkCmdCopyBufferToImage$, tips: [0,0,0,0,size,arr]}
+      - {target: ^callVkCmdCopyImageToBuffer$, tips: [0,0,0,0,size,arr]}
+      - {target: ^callVkCmdClearColorImage$, tips: [0,0,0,ref,size,arr]}
+      - {target: ^callVkCmdClearDepthStencilImage$, tips: [0,0,0,ref,size,arr]}
+      - {target: ^callVkCmdClearAttachments$, tips: [0,size,arr,size,arr]}
+      - {target: ^callVkCmdResolveImage$, tips: [0,0,0,0,0,size,arr]}
+      - {target: ^callVkCmdWaitEvents$, tips: [0,size,arr,0,0,size,arr,size,arr,size,arr]}
+      - {target: ^callVkCmdPipelineBarrier$, tips: [0,0,0,0,size,arr,size,arr,size,arr]}
+      - {target: ^callVkCmdExecuteCommands$, tips: [0,size,arr]}
+      - {target: ^callVkGetPhysicalDeviceSurfaceFormatsKHR$, tips: [0,0,ref,arr]}
+      - {target: ^callVkGetPhysicalDeviceSurfacePresentModesKHR$, tips: [0,0,ref,arr]}
+      - {target: ^callVkGetSwapchainImagesKHR$, tips: [0,0,ref,arr]}
+      - {target: ^callVkGetPhysicalDeviceDisplayPropertiesKHR$, tips: [0,ref,arr]}
+      - {target: ^callVkGetPhysicalDeviceDisplayPlanePropertiesKHR$, tips: [0,ref,arr]}
+      - {target: ^callVkGetDisplayPlaneSupportedDisplaysKHR$, tips: [0,0,ref,arr]}
+      - {target: ^callVkGetDisplayModePropertiesKHR$, tips: [0,0,ref,arr]}
+      - {target: ^callVkCreateSharedSwapchainsKHR$, tips: [0,size,arr,ref,ref]}
+      # this covers all other cases
+      - {target: ^callVk, tips: [sref,sref,sref,sref,sref,sref,sref,sref]}
+```
+
 ### MemTips
+
+Specifies almost the same as [PtrTips](#ptrtips), the [tip spec](#tip-specification) is the same, but the difference is that it does not targets any scope, it's just a list that turns off any struct introspection of C types, thus avoiding unsafe conversions and disables binding generation. Possible tips: `raw`.
+
+Example:
+
+```yaml
+  MemTips:
+    - {target: VkAllocationCallbacks, self: raw}
+    - {target: ANativeWindow, self: raw}
+```
+
+Now these two types are just aliases and can be handled in opaque mode as "raw" values.
+```go
+// ANativeWindow as declared in android/native_window.h:36
+type ANativeWindow C.ANativeWindow
+
+// AllocationCallbacks as declared in https://www.khronos.org/registry/vulkan/specs/1.0/man/html/VkAllocationCallbacks.html
+type AllocationCallbacks C.VkAllocationCallbacks
+```
+
+Later, a custom method:
+```go
+func (w *ANativeWindow) X() {
+	win := (*C.ANativeWindow)(w)
+	// work with C.ANativeWindow pointer directly
+}
+```
