@@ -8,6 +8,8 @@
 
 [Creating a project](https://github.com/xlab/cgogen/wiki/Creating-a-project)
 
+[Examples](https://github.com/xlab/cgogen/wiki/Examples)
+
 ### Configuration manifest
 
 1. [Generator config section](https://github.com/xlab/cgogen/wiki/Generator-config-section)
