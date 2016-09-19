@@ -1,4 +1,4 @@
-<img src="https://cgogen.com/static/gophersengine.png" width="300" />
+<img src="https://cgogen.com/static/gophersengine.png" width="250" />
 
 ## Principle of work
 
