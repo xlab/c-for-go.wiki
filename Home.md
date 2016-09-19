@@ -20,7 +20,7 @@ Read more about design decisions in this project: [Design decisions](https://git
 
 The project is free to use, free to distribute and free to fork as in MIT license. However, if you are willing to use the resulting bindings in your business flow and have not enough confidence, or your team is small, or you want a quick result with guarantees, consider [a consultation with me](mailto:max@kc.vc). I have a solid background in performant backends and more than 2.5 years of experience running Go in production.
 
-Otherwise please just share this link among your colleagues: http://cgogen.com
+Otherwise please just share this link among your colleagues: https://cgogen.com
 
 ## License
 
