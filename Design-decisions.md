@@ -1,3 +1,5 @@
+<img src="https://cgogen.com/static/gophersengine.png" width="200" />
+
 ## Principle of work
 
 A user wants to create C bindings for library, say, libfoobar. He creates the project directory `foobar-go/`, inside he creates `foobar/` with foobar headers and the project manifest file `foobar.yml`. Inside that project manifest he specifies his preferences for each of three sections (see below) and runs `cgogen foobar.yml`. By default, the results will be written in a directory named after the package, i.e. the same where headers are residing in this case. It's also convenient to have a Makefile with instructions to run the generator and clean the resulting code. The resulting code is splitted among different files: `cgo_helpers.*` are considered internal and are not suitable for human eyes, they mostly contain helpers for type unpacking and packing (i.e. passing between Go and C in both directions) and callback proxies. Others like `foobar.go`, `docs.go`, `types.go` and `const.go` are human-readable and cgogen strives to get them as much idiomatic as possible. There are underscores to avoid name collisions, otherwise `go lint` would be completely silent.
