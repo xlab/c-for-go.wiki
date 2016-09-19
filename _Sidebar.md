@@ -6,7 +6,7 @@
 
 [Top-5 reasons to use cgogen](https://github.com/xlab/cgogen/wiki/Top-5-reasons-to-use-cgogen)
 
-[Creating a project](https://github.com/xlab/cgogen/wiki/Creating-a-project)
+[Creating a project](https://cgogen.com)
 
 [Examples](https://github.com/xlab/cgogen/wiki/Examples)
 
