@@ -114,4 +114,34 @@ Results in
 #cgo windows LDFLAGS: -lntdll
 ```
 
+The real world example:
+
+```yaml
+  FlagGroups:
+    - {name: "CFLAGS", flags: [
+        "-I.",
+        "-DVK_NO_PROTOTYPES",
+        "-DVK_USE_PLATFORM_ANDROID_KHR",
+    ]}
+    - {name: "LDFLAGS", traits: ["android"], flags: [
+      "-Wl,--no-warn-mismatch",
+      "-lm_hard",
+    ]}
+    - {name: "CFLAGS", traits: ["android"], flags: [
+        "-D__ARM_ARCH_7A__",
+        "-D_NDK_MATH_NO_SOFTFP=1",
+        "-mfpu=vfp",
+        "-mfloat-abi=hard",
+        "-march=armv7-a",
+    ]}
+```
+
+Results in
+
+```c
+#cgo CFLAGS: -I. -DVK_NO_PROTOTYPES -DVK_USE_PLATFORM_ANDROID_KHR
+#cgo android LDFLAGS: -Wl,--no-warn-mismatch -lm_hard
+#cgo android CFLAGS: -D__ARM_ARCH_7A__ -D_NDK_MATH_NO_SOFTFP=1 -mfpu=vfp -mfloat-abi=hard -march=armv7-a
+```
+
 And will be handled by CGo respectively.
