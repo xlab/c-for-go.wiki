@@ -41,6 +41,7 @@ N.B. As an example of using cgogen just to generate constant definitions check t
 There are three unfold rules: `eval`, `cgo` and `expand`. By default `eval` is being used by translator.
 
 Example:
+
 ```yaml
   ConstRules: 
     defines: expand
@@ -60,7 +61,7 @@ typedef enum VkResult {
     VK_TIMEOUT = 2,
 }
 
-#define paNoDevice ((PaDeviceIndex)-1)
+#define paNoDevice       ((PaDeviceIndex)-1)
 #define paFloat32        ((PaSampleFormat) 0x00000001) /**< @see PaSampleFormat */
 #define paInt16          ((PaSampleFormat) 0x00000008) /**< @see PaSampleFormat */
 ```
@@ -155,19 +156,160 @@ There are several rule scope groups: (`global`, `post-global`), (`const`, `type`
 * `public` and `private` sets rules that being applied depending on the visibility of entity, e.g. function args are considered private since they cannot be referenced;
 * `const`, `type` and `function` target the specific groups of entities.
 
-There a several kinds of rules.
+Every rule conforms this specification:
+
+```go
+type RuleSpec struct {
+	From, To  string
+	Action    RuleAction
+	Transform RuleTransform
+	Load      string
+}
+```
+
+There a several kinds of rules that have different subsets of fields used.
 
 #### Accept/Reject
 
-#### Actions
+These are simple rules whose `from` field specifies a regular expression the original C name should match and an action to take when one does match. Every name is checked against each expression until it's clear whether we should `accept` or `ignore` the name. By default everything is ignored.
+
+Example:
+
+```yaml
+  Rules: 
+    global: 
+      - {action: accept, from: "^vorbis_"}
+      - {action: accept, from: "^ogg_"}
+```
+
+Accepts any name staring with either `vorbis_` or `ogg_` prefixes.
+
+```yaml
+  Rules: 
+    const:
+      - {action: accept, from: "^OV_"}
+      - {action: accept, from: "(?i)^(vpx|vp8|vp9)"}
+```
+
+Accepts constants whose name starts with `OV_` prefix. Note that only the original names are matched against patterns, all transformations from the replace/transform pipeline are not affecting this. Accept names that start from one of three prefixes in any case - `vpx`, `vp8` and `vp9`.
+
+#### Replace
+
+Rules with action `replace` are forming the replace/transform pipeline. These rules are being applied in order of occurrence and are capable of substring transformation. Having `from` filled but `to` empty means making a cut out.
+
+Example:
+
+```yaml
+  Rules:
+    global:
+      - {action: replace, from: "^vorbis_", to: _}
+      - {action: replace, from: "^ov_", to: _}
+      - {action: replace, from: "_t$"}
+    function:
+      - {action: replace, from: PFN_vkDebugReportCallback, to: DebugReportCallbackFunc}
+```
+
+Here we cut prefixes but leave the fact that there was a prefix, and cut `_t` suffix entirely. Rename a function.
+
+#### Transform
+
+In order to keep rules as simple as possible, there is a set of predefined transforms that are commonly used in name normalisation.
+
+| Before      | Transform | After       |
+|-------------|:---------:|-------------|
+| helloWorld  | `lower`     | helloworld  |
+| hello_world | `title`     | Hello_world |
+| helloWorld  | `export`    | HelloWorld  |
+| HelloWorld  | `unexport`  | helloWorld  |
+| hello       | `upper`     | HELLO       |
+
+Example transform pipeline:
+
+```yaml
+- {transform: title, from: "_partitions"}
+- {transform: title, from: "_resilient"}
+- {transform: title, from: "_error"}
+- {transform: export}
+```
+
+Applied to `vpx_error_resilient_partitions` results in
+
+* vpx_error_resilientPartitions
+* vpx_errorResilientPartitions
+* vpxErrorResilientPartitions
+* VpxErrorResilientPartitions
+
+The most popular transforms are those that are global or scope-global, e.g. have no `from` filter and being applied to the whole range of entities. Consider this example:
+
+```yaml
+  Rules: 
+    global: 
+      - {transform: lower}
+      # other transforms skipped
+      - {transform: export}
+    private:
+      - {transform: unexport}
+```
 
 #### Documentation
 
+The special action `doc` allows to define the documentation source. By default that is the position in the originating C header file, but this may be overridden. The `from` filter allows to narrow the scope of the target entities and `to` specifier defines a template. Supported template variables: `path`, `file`, `line`, `name`, `goname`. The latter two represent C entity name and Go entity name (after transforms). The default template is `$path:$line`.
+
+Example:
+
+```yaml
+  Rules: 
+    post-global: 
+      - {action: doc, from: "^ogg_u?int[0-9]+_t"} # types like ogg_uint32_t
+      - {action: doc, from: "^ogg_", to: "https://xiph.org/ogg/doc/libogg/$name.html"}
+      - {action: doc, from: "^vorbis_", to: "https://xiph.org/vorbis/doc/libvorbis/$name.html"}
+```
+
+Here we ignore some types that have no docs, any other entity with either `ogg_` or `vorbis_` prefix is known to have an official specification that can be located using the C entity name. Check out this beauty:
+
+```go
+// OggSyncState as declared in https://xiph.org/ogg/doc/libogg/ogg_sync_state.html
+type OggSyncState struct {
+	// omitted
+}
+
+// Block as declared in https://xiph.org/vorbis/doc/libvorbis/vorbis_block.html
+type Block struct {
+	// omitted
+}
+
+// OggStreamPacketin function as declared in https://xiph.org/ogg/doc/libogg/ogg_stream_packetin.html
+func OggStreamPacketin(os *OggStreamState, op *OggPacket) int32 {
+	// omitted
+}
+```
+
 #### Built-in presets
+
+There is a special field in the rule spec that allows to load a predefined rule specification, at this moment there are several predefined presets and I have plans to add more after receiving the feedback. That's definitely a good idea to add a preset list based on `golint` substitutions (ID instead of Id and so on).
+
+```go
+var builtinRules = map[string]RuleSpec{
+	"snakecase":  RuleSpec{Action: ActionReplace, From: "_([^_]+)", To: "$1", Transform: TransformTitle},
+	"doc.file":   RuleSpec{Action: ActionDocument, To: "$path:$line"},
+	"doc.google": RuleSpec{Action: ActionDocument, To: "https://google.com/search?q=$file+$name"},
+}
+```
+
+Note the `snakecase` preset that participates in every cgogen manifest since then. The very common case:
+
+```yaml
+  Rules: 
+    post-global: 
+      - {action: replace, from: _$}
+      - {load: snakecase}
+```
+
+Makes `_stuff_like_that` shine as `StuffLikeThis`. Also using `doc.google` preset is a good idea when the official docs are poorly organised and there is no comments in the original C header code either.
 
 #### The real world example
 
-```yml
+```yaml
   Rules: 
     global:
       - {action: accept, from: ^A}
@@ -175,10 +317,7 @@ There a several kinds of rules.
       - {action: accept, from: ^android_Log}
       - {action: replace, from: ^android_Log, to: Log}
       - {action: replace, from: "(?i)^Android"}
-      # Markov algorithm replace-fu for geting rid of ANames and AAliases.
-      - {action: replace, from: "^AA", to: xA}
       - {action: replace, from: ^A}
-      - {action: replace, from: ^xA, to: A}
     function:
       - {action: accept, from: ^__android_log_write}
       - {action: replace, from: ^__android}
@@ -238,7 +377,7 @@ Where target is any supported regular expression. Self tip targets the function 
 
 The real world example:
 
-```yml
+```yaml
   PtrTips:
     struct:
       - {target: VkGraphicsPipelineCreateInfo, tips: [0,0,0,0,arr,ref,ref,ref,ref,ref,ref,ref,ref,ref]}
