@@ -359,8 +359,7 @@ Example 2:
 | `Object***` |  arr | `[][][]Object` |
 | `Object***` | sref | `***Object`   |
 
-Supported scopes: `function`, `struct`, `any`. The tip can be targeted for function args, for function return value, for struct fields, for any name matching pattern.
-
+Supported scopes: `function`, `struct`, `any`. A pointer tip can be targeted to function args, to function return value, to struct fields, to any name matching pattern.
 
 #### Tip specification
 
@@ -373,7 +372,7 @@ type TipSpec struct {
 }
 ```
 
-Where target is any supported regular expression. Self tip targets the function return value. Default tip for missing cases, however I advise to fill all tips, default ones mark as `0` or `size`. The latter does nothing because it's not a valid tip, but it helps to maintain these tips and avoiding human errors.
+Where `target` is any supported regular expression. `Self` tip targets the function return value. `Default` tip for missing cases, however I advise to fill all tips, default ones mark as `0` or `size`. The latter does nothing because it's not a valid tip, but it helps to maintain these tips and avoiding human errors.
 
 The real world example:
 
