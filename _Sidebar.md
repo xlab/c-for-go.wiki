@@ -15,3 +15,7 @@
 1. [Generator config section](https://github.com/xlab/cgogen/wiki/Generator-config-section)
 2. [Parser config section](https://github.com/xlab/cgogen/wiki/Parser-config-section)
 3. [Translator config section](https://github.com/xlab/cgogen/wiki/Translator-config-section)
+
+### Project templates
+
+1. [Makefile template](https://github.com/xlab/cgogen/wiki/Makefile-template)
