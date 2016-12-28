@@ -45,7 +45,7 @@ Example:
 ```yaml
   ConstRules: 
     defines: expand
-    enums: cgo
+    enum: cgo
 ```
 
 Consider this C snippet:
