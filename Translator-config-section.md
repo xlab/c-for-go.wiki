@@ -451,7 +451,7 @@ Example:
 
 ### MemTips
 
-Specifies the translation tips regarding the handling of struct memory and fields. Similar to [PtrTips](#ptrtips) and the [tip spec](#tip-specification) is the same, but the difference is that it does not target any scope, it's just a list that turns off any struct introspection of C types, thus avoiding unsafe conversions and disables bindings generation for a type or a field. Possible tips: `raw`.
+Specifies the translation tips regarding the handling of struct memory and fields. Similar to [PtrTips](#ptrtips) and the [tip spec](#tip-specification) is the same, but the difference is that it does not target any scope, it's just a list that turns off any struct introspection of C types, thus avoiding unsafe conversions and disables bindings generation for a type or a field. Possible tips: `raw`, `str`.
 
 Example:
 
@@ -459,9 +459,13 @@ Example:
   MemTips:
     - {target: VkAllocationCallbacks, self: raw}
     - {target: ANativeWindow, self: raw}
+    - {target: ^jbyte$, self: str}
+    - {target: ^jchar$, self: str}
 ```
 
-So now these two types are just aliases to CGo types and can be handled in "opaque" mode as "raw" values.
+From now arrays of types `jbyte` and `jchar` would be treated as strings and the corresponding string conversion code would be added for these types, such as `unpackPJbyteString` for example.
+
+And now other two types are just aliases to CGo types and can be handled in "opaque" mode as "raw" values.
 ```go
 // ANativeWindow as declared in android/native_window.h:36
 type ANativeWindow C.ANativeWindow
