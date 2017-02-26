@@ -1,5 +1,3 @@
-<img alt="cgogen-logo" src="https://github.com/xlab/cgogen/raw/master/internal/cgogen.png" width="200px" />
-
 # Project documentation
 
 Navigate menu on the right to jump through sections.
