@@ -36,7 +36,7 @@ TRANSLATOR:
 
 Specifies the rules of constant value unfolding. There are two const scopes: `enum` and `defines`, so they are used to match the origin of value, whether it has been defined in `#define` or has been declared as enumeration.
 
-N.B. As an example of using cgogen just to generate constant definitions check the `-nocgo` executable flag and the [spirv](https://github.com/vulkan-go/spirv) Go package.
+N.B. As an example of using c-for-go just to generate constant definitions check the `-nocgo` executable flag and the [spv](https://github.com/vulkan-go/spv) SPIR-V Go package.
 
 There are three unfold rules: `eval`, `cgo` and `expand`. By default `eval` is being used by translator.
 
@@ -147,7 +147,7 @@ const (
 
 ### Rules
 
-Rules are the translator's main engine, this part makes all the difference between cgogen and SWIG. In general, this section defines a set of rules for each target scope, the scopes correspond to processing stages when rules are being taken into account, the names of entities being processed are matched agains regular expressions and the specified actions are being executed for that entity. Now let's talk more specific.
+Rules are the translator's main engine, this part makes all the difference between c-for-go and SWIG. In general, this section defines a set of rules for each target scope, the scopes correspond to processing stages when rules are being taken into account, the names of entities being processed are matched agains regular expressions and the specified actions are being executed for that entity. Now let's talk more specific.
 
 There are several rule scope groups: (`global`, `post-global`), (`const`, `type`, `function`), (`public`, `private`).
 
@@ -296,7 +296,7 @@ var builtinRules = map[string]RuleSpec{
 }
 ```
 
-Note the `snakecase` preset that participates in every cgogen manifest since then. The very common case:
+Note the `snakecase` preset that participates in every c-for-go manifest since then. The very common case:
 
 ```yaml
   Rules: 
