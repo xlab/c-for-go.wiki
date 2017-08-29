@@ -20,5 +20,4 @@ Here comes the list of notable projects that used c-for-go to generate bindings.
 | [github.com/xlab/libpd‑go](https://github.com/xlab/libpd-go)               |             [core.yml](https://github.com/xlab/libpd-go/blob/master/core.yml)            |       ✓      | Package libpd provides an idiomatic Go wrapper for Pure Data embeddable audio synthesis library. http://libpd.cc/about/                                                                                                  
 
 
-Create an issue if you want your project stated here.<br />
-<em>Win a prize if you make a generator of cgogen YAML manifests. Ha-ha, I'm kidding.</em>
+Create an issue if you want your project stated here.
