@@ -17,7 +17,7 @@ Example: `IncludePaths: ["/usr/include"]`.
 
 ### SourcesPaths
 
-Specifies a list of C header files to parse. These are usually relative to the cgogen working directory (`.`) or absolute on the system of the developer who maintains the bindings.
+Specifies a list of C header files to parse. These are usually relative to the c-for-go working directory (`.`) or absolute on the system of the developer who maintains the bindings.
 
 Example: `SourcesPaths: ["vorbis/ogg/ogg.h", "vorbis/vorbis/codec.h"]` or multiline:
 
@@ -33,7 +33,7 @@ Another example, the order is significant.
   IncludePaths:
     - android
     # NOTE: Replace these paths if you want to re-generate.
-    # NOTE: Can be processed only with -ccdefs cgogen option enabled.
+    # NOTE: Can be processed only with -ccdefs c-for-go option enabled.
     - /Users/xlab/Library/Android/sdk/ndk-bundle/toolchains/arm-linux-androideabi-4.9/prebuilt/darwin-x86_64/lib/gcc/arm-linux-androideabi/4.9.x/include
     - /Users/xlab/Library/Android/sdk/ndk-bundle/platforms/android-23/arch-arm/usr/include
     - /Users/xlab/Library/Android/sdk/ndk-bundle/platforms/android-23/arch-arm/usr/include/linux
@@ -50,7 +50,7 @@ Override the target CPU architecture. Defaults to `x86_64` but supported bases a
 * `arm`
 * `aarch64`
 
-Moreover, cgogen supports the arch aliases, [check predefined.go](https://github.com/xlab/cgogen/blob/291d167cff5752d6cc5b4c369c326cd5ac61367a/parser/predefined.go#L81-L104) for the full map. The arch you choose will mostly affect the memory model the cznic/cc sanity checker will use and will affect the set of system defines.
+Moreover, c-for-go supports the arch aliases, [check predefined.go](https://github.com/xlab/c-for-go/blob/291d167cff5752d6cc5b4c369c326cd5ac61367a/parser/predefined.go#L81-L104) for the full map. The arch you choose will mostly affect the memory model the cznic/cc sanity checker will use and will affect the set of system defines.
 
 Example: `Arch: arm` would result into having two extra defines and the different memory model (pointer of size 4 bytes instead of 8 bytes).
 
@@ -94,4 +94,4 @@ In this example
 
 #### ..and CCDefs
 
-There is a special flag of the cgogen executable `-ccdefs` that enables stealing of built-in defines from a hosted C-compiler, note that `CC` env variable must be set. So the built-in predefines will be replaced by that new set. Some of them may rely on built-in capabilities (that are simply absent) so be ready to disable these macros. Study `parser.go` for more details on the flow.
+There is a special flag of the c-for-go executable `-ccdefs` that enables stealing of built-in defines from a hosted C-compiler, note that `CC` env variable must be set. So the built-in predefines will be replaced by that new set. Some of them may rely on built-in capabilities (that are simply absent) so be ready to disable these macros. Study `parser.go` for more details on the flow.
