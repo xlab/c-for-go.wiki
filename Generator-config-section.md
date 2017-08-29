@@ -14,7 +14,7 @@ GENERATOR:
 
 ### PackageName
 
-Specifies the package name for the generated code. A directory with that name will be created in the `-out` prefix (`.` by default) provided for the cgogen executable.
+Specifies the package name for the generated code. A directory with that name will be created in the `-out` prefix (`.` by default) provided for the c-for-go executable.
 
 Examples: `PackageName: vorbis`, `PackageName: pm`, etc.
 
@@ -40,7 +40,7 @@ This section allows to specify controversial options to be enabled within the ge
 
 ### PkgConfigOpts
 
-An optional parameter that leverages [pkg-config](https://linux.die.net/man/1/pkg-config) if the library you are binding have any `.pc` manifests. Firstly, the parser module will be configured by cgogen main routine to use the specified include search paths, it does so by parsing `*.pc` files with [github.com/xlab/pkgconfig/pkg](https://github.com/xlab/pkgconfig). Secondly, the generator will write a CGo header that the Go toolchain respects, so at compiling and linking stages it will find all required include files and shared objects.
+An optional parameter that leverages [pkg-config](https://linux.die.net/man/1/pkg-config) if the library you are binding have any `.pc` manifests. Firstly, the parser module will be configured by c-for-go main routine to use the specified include search paths, it does so by parsing `*.pc` files with [github.com/xlab/pkgconfig/pkg](https://github.com/xlab/pkgconfig). Secondly, the generator will write a CGo header that the Go toolchain respects, so at compiling and linking stages it will find all required include files and shared objects.
 
 ```c
 #cgo pkg-config: ogg vorbis
@@ -71,11 +71,11 @@ Includes:
    - vorbis/vorbis.h
 ```
 
-These files are part of the distribution so the paths are relative. Consider [SysIncludes](https://github.com/xlab/cgogen/wiki/Generator-config-section#sysincludes) if you're expecting the system to have these headers. Be aware that system headers and the generated bindings must be compatible, any missing declarations will fail the build.
+These files are part of the distribution so the paths are relative. Consider [SysIncludes](https://github.com/xlab/c-for-go/wiki/Generator-config-section#sysincludes) if you're expecting the system to have these headers. Be aware that system headers and the generated bindings must be compatible, any missing declarations will fail the build.
 
 ### SysIncludes
 
-The same as [Includes](https://github.com/xlab/cgogen/wiki/Generator-config-section#includes), but results in:
+The same as [Includes](https://github.com/xlab/c-for-go/wiki/Generator-config-section#includes), but results in:
 
 ```
 #include <ogg/ogg.h>
