@@ -1,6 +1,6 @@
 ```
 all:
-	cgogen foobar.yml
+	c-for-go foobar.yml
 
 clean:
 	rm -f foobar/cgo_helpers.go foobar/cgo_helpers.h foobar/cgo_helpers.c
