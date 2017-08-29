@@ -1,2 +1,1 @@
-[Project site](https://cgogen.com) | [Examples](https://github.com/xlab/cgogen/wiki/Examples) | [Sources](https://github.com/xlab/cgogen)<br />
-Twitter: [@xlab_dev](https://twitter.com/xlab_dev)
+[Project site](https://sphere.software/c-for-go) | [Examples](https://github.com/xlab/c-for-go/wiki/Examples) | [Sources](https://github.com/xlab/c-for-go)
