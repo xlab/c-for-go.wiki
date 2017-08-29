@@ -1,6 +1,4 @@
-<img alt="oh god, why?" src="https://cgogen.com/static/godwhy.jpeg" width="300px" />
-
-This article describes the rationale why anybody would use bindings instead of writing a pure-Go package doing the same thing.
+This article describes the rationale why anybody would use bindings instead of writing a pure-Go package doing the same functionality.
 
 Note, that previously CGo had varying status relatively to the Go tools and runtime, there was a period of time (< Go 1.5) when the runtime was in C and using CGo could provide a significant performance boost, at the cost of safety. Many people including Go evangelists would advise against using CGo and that was reasonably fair.
 
@@ -20,7 +18,7 @@ Putting aside the heritage which can be a really legacy code that nobody ever wo
 
 Moreover, some modern APIs are being auto-generated from language-agnostic XML specs like [Vulkan Graphics API](https://github.com/vulkan-go/vulkan) and doing bindings for them by hand feels like fighting the windmills. Also, there is nothing to "rewrite" in Go, because this API provides no implementation in user space either.
 
-And there is one more category of modern libs, they are something like pimping your ride: they provide clean and reentrant wrappers for old heritage libs, consider an example of [libpd](https://github.com/xlab/libpd-go). Nobody will be ever able to "rewrite" the wrapper because the main action goes in the heritage code that acts like an anchor. And if this thin wrapper allows you to run that code on Android/iOS platforms, why not bring that into Go? With cgogen that was a weekend project made with joy.
+And there is one more category of modern libs, they are something like pimping your ride: they provide clean and reentrant wrappers for old heritage libs, consider an example of [libpd](https://github.com/xlab/libpd-go). Nobody will be ever able to "rewrite" the wrapper because the main action goes in the heritage code that acts like an anchor. And if this thin wrapper allows you to run that code on Android/iOS platforms, why not bring that into Go? With c-for-go that was a weekend project made with joy.
 
 ## III. Avoiding roadblocks
 
@@ -30,9 +28,9 @@ This project brings the bindings for almost any C module ever created, even in C
 
 ## IV. Learning things
 
-This is the tricky one, I discovered the effect while preparing examples for cgogen and testing the resulting bindings. Let's look for example on a simple library for [Ogg/Vorbis decoding](http://github.com/xlab/vorbis-go).
+This is the tricky one, I discovered the effect while preparing examples for c-for-go and testing the resulting bindings. Let's look for example on a simple library for [Ogg/Vorbis decoding](http://github.com/xlab/vorbis-go).
 
-At first, you study its files and the method set, considering the style the code is written in, thinking how your idiomatic wrapper would look like. Then you write a cgogen config in YAML, there you make yourself familiar with naming conventions and method signatures. For the latter, you must decide whether there is a slice argument or a pointer to a single object. You start reading docs. When the bindings are finally generated, you get quite a human-readable piece of code, but it's still a low-level API with taste of C.
+At first, you study its files and the method set, considering the style the code is written in, thinking how your idiomatic wrapper would look like. Then you write a c-for-go manifest in YAML, there you make yourself familiar with naming conventions and method signatures. For the latter, you must decide whether there is a slice argument or a pointer to a single object. You start reading docs. When the bindings are finally generated, you get quite a human-readable piece of code, but it's still a low-level API with taste of C.
 
 Then you want to create an example in Go, that will use the generated package, however the API is too low-level in terms of the application domain too, there is no just "play dat shit" method in this kind of libraries. So I wrote the [decoder](https://github.com/xlab/vorbis-go/blob/master/decoder/decoder.go) package that operates on byte streams and produces streams of samples. I must say that was a hell of experience, now I'm perfectly aware how this codec works.
 
