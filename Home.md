@@ -4,7 +4,7 @@ Navigate menu on the right to jump through sections.
 
 ## What is c-for-go?
 
-This project once had aim to be an assistant tool for creating [CGo](https://golang.org/cmd/cgo/) bindings of C libraries I'd like to use in my apps. The idea was to scan the provided C header files for structs, types and function definitions and convert their names into idiomatic Go ones, preparing boilerplate code for CGo calls, and so on. At some point, I have discovered [cznic/cc](https://github.com/cznic/cc) package and things went crazy, now c-for-go is a full-featured bindings generator that does like 95% of the work, it allows anyone who would like to use any C library in their code do so in less than one hour without writing a single line of code.
+This project once had aim to be an assistant tool for creating [CGo](https://golang.org/cmd/cgo/) bindings of C libraries I'd like to use in my apps. The idea was to scan the provided C header files for structs, types and function definitions and convert their names into idiomatic Go ones, preparing boilerplate code for CGo calls, and so on. At some point, I have discovered [cznic/cc](https://gitlab.com/cznic/cc) package and things went crazy, now c-for-go is a full-featured bindings generator that does like 95% of the work, it allows anyone who would like to use any C library in their code do so in less than one hour without writing a single line of code.
 
 Read more on how you can benefit from using this tool: [Top-5 reasons to use bindings](https://github.com/xlab/c-for-go/wiki/Top-5-reasons-to-use-bindings).
 
@@ -16,15 +16,15 @@ Read more about design decisions in this project: [Design decisions](https://git
 
 ## Enterprise users
 
-The project is free to use, free to distribute and free to fork as in MIT license. However, for enterprise users we can provide additional services and help you to compose the manifest, consult about the best workflows with C-Go bindings, verify and improve the resulting Go packages. For enquiries please contact [Sphere Software](https://sphereinc.com/go/).
+The project is free to use, free to distribute and free to fork as in MIT license. However, for enterprise users we can provide additional services and help you to compose the manifest, consult about the best workflows with C-Go bindings, verify and improve the resulting Go packages. For enquiries please contact [me :)](mailto:max@kc.vc).
 
-Share this link among your colleagues: https://sphere.software/c-for-go
+Share this link among your colleagues: https://c.for-go.com
 
 ## License
 
 ```
 The MIT License (MIT)
-Copyright © 2015-2017 Maxim Kupriianov <max@kc.vc>
+Copyright © 2015-2019 Maxim Kupriianov <max@kc.vc>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the “Software”), to deal
