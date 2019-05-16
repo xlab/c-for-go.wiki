@@ -6,7 +6,7 @@
 
 [Top-5 reasons to use bindings](https://github.com/xlab/c-for-go/wiki/Top-5-reasons-to-use-bindings)
 
-[Creating a project](https://sphere.software/c-for/go)
+[Creating a project](https://c.for-go.com)
 
 [Examples](https://github.com/xlab/c-for-go/wiki/Examples)
 
