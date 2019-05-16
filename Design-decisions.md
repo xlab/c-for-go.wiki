@@ -1,4 +1,4 @@
-<img src="https://sphere.software/c-for-go/static/gophersengine.png" width="250" />
+<img src="https://c.for-go.com/static/gophersengine.png" width="250" />
 
 ## Principle of work
 
