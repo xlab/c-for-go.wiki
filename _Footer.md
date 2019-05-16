@@ -1,1 +1,1 @@
-[Project site](https://sphere.software/c-for-go) | [Examples](https://github.com/xlab/c-for-go/wiki/Examples) | [Sources](https://github.com/xlab/c-for-go)
+[Project site](https://c.for-go.com) | [Examples](https://github.com/xlab/c-for-go/wiki/Examples) | [Sources](https://github.com/xlab/c-for-go)
