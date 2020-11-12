@@ -3,6 +3,7 @@ A documentation page for the `TRANSLATOR` section of config manifest.
 An example configuration piece:
 ```yaml
 TRANSLATOR: 
+  ConstCharIsString: true
   ConstRules: 
     defines: eval
   PtrTips:
@@ -31,6 +32,10 @@ TRANSLATOR:
       - {action: replace, from: _$}
       - {load: snakecase}
 ```
+
+### ConstCharIsString
+
+This boolean flag has been added recently to explicitly turn off `const char *` as `string` in Go, thus asserting its immutability. The problem of such translation was in treating `\x00` within the data passed to Go land. With `string` being asserted, data could be trimmed too early. So for some projects `ConstCharIsString` allows to disable that heuristic rule and treat `const char *` as `char *` i.e. `[]byte`.
 
 ### ConstRules
 
