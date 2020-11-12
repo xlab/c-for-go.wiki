@@ -37,6 +37,8 @@ TRANSLATOR:
 
 This boolean flag has been added recently to explicitly turn off `const char *` as `string` in Go, thus asserting its immutability. The problem of such translation was in treating `\x00` within the data passed to Go land. With `string` being asserted, data could be trimmed too early. So for some projects `ConstCharIsString` allows to disable that heuristic rule and treat `const char *` as `char *` i.e. `[]byte`.
 
+This is set to `true` by default!
+
 ### ConstRules
 
 Specifies the rules of constant value unfolding. There are two const scopes: `enum` and `defines`, so they are used to match the origin of value, whether it has been defined in `#define` or has been declared as enumeration.
