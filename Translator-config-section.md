@@ -4,6 +4,7 @@ An example configuration piece:
 ```yaml
 TRANSLATOR: 
   ConstCharIsString: true
+  ConstUCharIsString: false
   ConstRules: 
     defines: eval
   PtrTips:
@@ -33,11 +34,11 @@ TRANSLATOR:
       - {load: snakecase}
 ```
 
-### ConstCharIsString
+### ConstCharIsString / ConstUCharIsString
 
-This boolean flag has been added recently to explicitly turn off `const char *` as `string` in Go, thus asserting its immutability. The problem of such translation was in treating `\x00` within the data passed to Go land. With `string` being asserted, data could be trimmed too early. So for some projects `ConstCharIsString` allows to disable that heuristic rule and treat `const char *` as `char *` i.e. `[]byte`.
+These boolean flags have been added recently to explicitly turn off `const char *` (also `const unsigned char *`) as `string` in Go, thus asserting its immutability. The problem of such translation was in treating `\x00` within the data passed to Go land. With `string` being asserted, data could be trimmed too early. So for some projects `ConstCharIsString` and `ConstUCharIsString` allow to disable that heuristic rule and treat `const char *` as `char *` i.e. `[]byte`.
 
-This is set to `true` by default!
+`ConstCharIsString` is set to `true` by default, `ConstUCharIsString` is set to `false` by default.
 
 ### ConstRules
 
